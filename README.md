@@ -33,3 +33,11 @@ Auto klik step, auto tangkap key dari response network & DOM, auto copy + simpan
 ## Catatan
 Situs memiliki peringatan bot/automasi — key bisa kena banned.
 Key statis publik: `AINCRAD-CLIENT`.
+
+## Bookmarklet jarak jauh (style ZXI4)
+
+Bookmark ini fetch script langsung dari repo ini, jadi kalau ada update otomatis terbaru:
+
+1. Buka `bookmarklet.html` di browser.
+2. Drag bookmark **Aincrad GetKey Bypass (remote)** ke bar bookmark Chrome.
+3. Buka `https://aincradmod.com/getkey`, klik bookmark → auto jalan.
