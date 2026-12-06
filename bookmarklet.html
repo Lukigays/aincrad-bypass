@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Aincrad GetKey Bypass - by Arena</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:36px auto;padding:0 20px;color:#111;line-height:1.5}
+  h1{font-size:20px} h2{font-size:16px;margin-top:28px}
+  .bm{display:block;background:#111;color:#0f0;padding:14px 18px;border-radius:8px;text-decoration:none;font-family:monospace;font-size:12px;word-break:break-all;margin:14px 0}
+  .bm:hover{background:#000}
+  .box{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:320px;overflow:auto}
+  ol,ul{padding-left:22px}
+  .note{background:#fff3cd;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:24px}
+  a{color:#0b7a2e}
+</style>
+</head>
+<body>
+<h1>Aincrad GetKey Bypass</h1>
+<p>Bypass getkey aincrad buatan sendiri (kayak Nebula / ZXI): auto klik step, auto tangkap key dari response network & DOM, auto copy + simpan ke localStorage.</p>
+
+<h2>VERSI 1 - Userscript (Paling Otomatis, Rekomendasi)</h2>
+<ol>
+  <li>Install extension <b>Tampermonkey</b> atau <b>Violentmonkey</b> di browser.</li>
+  <li>File <code>aincrad-bypass.user.js</code> sudah ada di workspace — buka &amp; salin isinya, atau drag file ke extension untuk install otomatis.</li>
+  <li>Buka <code>aincradmod.com/getkey</code> — script jalan sendiri: auto klik step, auto ambil key, toast + copy otomatis.</li>
+</ol>
+
+<h2>VERSI 2 - Bookmarklet (Tanpa Extension)</h2>
+<ol>
+  <li>Drag bookmark di bawah ke bar bookmark.</li>
+  <li>Buka <code>aincradmod.com/getkey</code>, klik bookmark → auto klik step.</li>
+  <li>Setelah redirect balik, klik bookmark lagi — key auto terambil &amp; disalin.</li>
+</ol>
+<a class="bm" href="javascript:%28%66%75%6E%63%74%69%6F%6E%28%29%7B%0A%76%61%72%20%53%3D%27%61%69%6E%63%72%61%64%5F%62%79%70%61%73%73%5F%6B%65%79%73%27%2C%66%6F%75%6E%64%3D%5B%5D%2C%50%3D%5B%2F%41%49%4E%43%52%41%44%5B%5C%73%5F%2D%5D%2A%5B%41%2D%5A%30%2D%39%5D%5B%41%2D%5A%30%2D%39%5F%2D%5D%7B%33%2C%7D%2F%67%69%2C%2F%5B%41%2D%46%30%2D%39%5D%7B%38%7D%2D%5B%41%2D%46%30%2D%39%5D%7B%34%7D%2D%5B%41%2D%46%30%2D%39%5D%7B%34%7D%2D%5B%41%2D%46%30%2D%39%5D%7B%34%7D%2D%5B%41%2D%46%30%2D%39%5D%7B%31%32%7D%2F%67%69%2C%2F%28%3F%3A%5E%7C%5B%5E%41%2D%5A%61%2D%7A%30%2D%39%5D%29%28%4B%45%59%7C%54%4F%4B%45%4E%7C%41%43%43%45%53%53%29%5B%5C%73%5F%2D%5D%2A%5B%3A%3D%5D%3F%5C%73%2A%28%5B%41%2D%5A%30%2D%39%5D%5B%41%2D%5A%30%2D%39%5F%2D%5D%7B%35%2C%7D%29%2F%67%69%5D%3B%0A%66%75%6E%63%74%69%6F%6E%20%73%61%76%65%28%6B%29%7B%74%72%79%7B%76%61%72%20%63%3D%4A%53%4F%4E%2E%70%61%72%73%65%28%6C%6F%63%61%6C%53%74%6F%72%61%67%65%2E%67%65%74%49%74%65%6D%28%53%29%7C%7C%27%5B%5D%27%29%3B%69%66%28%63%2E%69%6E%64%65%78%4F%66%28%6B%29%3C%30%29%7B%63%2E%70%75%73%68%28%6B%29%3B%6C%6F%63%61%6C%53%74%6F%72%61%67%65%2E%73%65%74%49%74%65%6D%28%53%2C%4A%53%4F%4E%2E%73%74%72%69%6E%67%69%66%79%28%63%29%29%3B%7D%7D%63%61%74%63%68%28%65%29%7B%7D%7D%0A%66%75%6E%63%74%69%6F%6E%20%63%6F%70%79%28%6B%29%7B%74%72%79%7B%6E%61%76%69%67%61%74%6F%72%2E%63%6C%69%70%62%6F%61%72%64%2E%77%72%69%74%65%54%65%78%74%28%6B%29%3B%7D%63%61%74%63%68%28%65%29%7B%74%72%79%7B%76%61%72%20%74%3D%64%6F%63%75%6D%65%6E%74%2E%63%72%65%61%74%65%45%6C%65%6D%65%6E%74%28%27%74%65%78%74%61%72%65%61%27%29%3B%74%2E%76%61%6C%75%65%3D%6B%3B%64%6F%63%75%6D%65%6E%74%2E%62%6F%64%79%2E%61%70%70%65%6E%64%43%68%69%6C%64%28%74%29%3B%74%2E%73%65%6C%65%63%74%28%29%3B%64%6F%63%75%6D%65%6E%74%2E%65%78%65%63%43%6F%6D%6D%61%6E%64%28%27%63%6F%70%79%27%29%3B%74%2E%72%65%6D%6F%76%65%28%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%7D%7D%0A%66%75%6E%63%74%69%6F%6E%20%74%6F%61%73%74%28%6D%29%7B%76%61%72%20%64%3D%64%6F%63%75%6D%65%6E%74%2E%67%65%74%45%6C%65%6D%65%6E%74%42%79%49%64%28%27%61%62%5F%74%6F%61%73%74%27%29%3B%69%66%28%21%64%29%7B%64%3D%64%6F%63%75%6D%65%6E%74%2E%63%72%65%61%74%65%45%6C%65%6D%65%6E%74%28%27%64%69%76%27%29%3B%64%2E%69%64%3D%27%61%62%5F%74%6F%61%73%74%27%3B%64%2E%73%74%79%6C%65%2E%63%73%73%54%65%78%74%3D%27%70%6F%73%69%74%69%6F%6E%3A%66%69%78%65%64%3B%74%6F%70%3A%31%36%70%78%3B%72%69%67%68%74%3A%31%36%70%78%3B%7A%2D%69%6E%64%65%78%3A%32%31%34%37%34%38%33%36%34%37%3B%62%61%63%6B%67%72%6F%75%6E%64%3A%23%30%62%37%61%32%65%3B%63%6F%6C%6F%72%3A%23%66%66%66%3B%70%61%64%64%69%6E%67%3A%31%32%70%78%20%31%38%70%78%3B%62%6F%72%64%65%72%2D%72%61%64%69%75%73%3A%31%30%70%78%3B%66%6F%6E%74%3A%62%6F%6C%64%20%31%34%70%78%20%6D%6F%6E%6F%73%70%61%63%65%3B%62%6F%78%2D%73%68%61%64%6F%77%3A%30%20%34%70%78%20%31%36%70%78%20%72%67%62%61%28%30%2C%30%2C%30%2C%2E%35%29%3B%6D%61%78%2D%77%69%64%74%68%3A%33%32%30%70%78%3B%77%6F%72%64%2D%62%72%65%61%6B%3A%62%72%65%61%6B%2D%61%6C%6C%3B%63%75%72%73%6F%72%3A%70%6F%69%6E%74%65%72%27%3B%64%6F%63%75%6D%65%6E%74%2E%64%6F%63%75%6D%65%6E%74%45%6C%65%6D%65%6E%74%2E%61%70%70%65%6E%64%43%68%69%6C%64%28%64%29%3B%64%2E%74%69%74%6C%65%3D%27%4B%6C%69%6B%20%73%61%6C%69%6E%20%6B%65%79%27%3B%64%2E%6F%6E%63%6C%69%63%6B%3D%66%75%6E%63%74%69%6F%6E%28%29%7B%63%6F%70%79%28%6D%29%3B%7D%7D%64%2E%74%65%78%74%43%6F%6E%74%65%6E%74%3D%6D%3B%64%2E%73%74%79%6C%65%2E%64%69%73%70%6C%61%79%3D%27%62%6C%6F%63%6B%27%3B%7D%0A%66%75%6E%63%74%69%6F%6E%20%73%63%61%6E%28%74%29%7B%69%66%28%21%74%7C%7C%74%2E%6C%65%6E%67%74%68%3E%35%30%30%30%30%29%72%65%74%75%72%6E%3B%66%6F%72%28%76%61%72%20%70%3D%30%3B%70%3C%50%2E%6C%65%6E%67%74%68%3B%70%2B%2B%29%7B%50%5B%70%5D%2E%6C%61%73%74%49%6E%64%65%78%3D%30%3B%76%61%72%20%6D%3D%74%2E%6D%61%74%63%68%28%50%5B%70%5D%29%3B%69%66%28%6D%29%66%6F%72%28%76%61%72%20%69%3D%30%3B%69%3C%6D%2E%6C%65%6E%67%74%68%3B%69%2B%2B%29%7B%76%61%72%20%6B%3D%6D%5B%69%5D%2E%72%65%70%6C%61%63%65%28%2F%5E%5B%41%2D%5A%5D%2B%5C%73%2A%5B%5F%2D%5D%3F%5C%73%2A%5B%3A%3D%5D%3F%5C%73%2A%2F%69%2C%27%27%29%2E%74%72%69%6D%28%29%3B%69%66%28%6B%2E%6C%65%6E%67%74%68%3E%3D%35%26%26%66%6F%75%6E%64%2E%69%6E%64%65%78%4F%66%28%6B%29%3C%30%29%7B%66%6F%75%6E%64%2E%70%75%73%68%28%6B%29%3B%73%61%76%65%28%6B%29%3B%74%6F%61%73%74%28%27%4B%45%59%3A%20%27%2B%6B%29%3B%63%6F%70%79%28%6B%29%3B%7D%7D%7D%7D%0A%66%75%6E%63%74%69%6F%6E%20%73%63%61%6E%53%72%63%28%29%7B%74%72%79%7B%73%63%61%6E%28%6C%6F%63%61%74%69%6F%6E%2E%68%72%65%66%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%74%72%79%7B%66%6F%72%28%76%61%72%20%69%3D%30%3B%69%3C%6C%6F%63%61%6C%53%74%6F%72%61%67%65%2E%6C%65%6E%67%74%68%3B%69%2B%2B%29%73%63%61%6E%28%6C%6F%63%61%6C%53%74%6F%72%61%67%65%2E%67%65%74%49%74%65%6D%28%6C%6F%63%61%6C%53%74%6F%72%61%67%65%2E%6B%65%79%28%69%29%29%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%74%72%79%7B%66%6F%72%28%76%61%72%20%6A%3D%30%3B%6A%3C%73%65%73%73%69%6F%6E%53%74%6F%72%61%67%65%2E%6C%65%6E%67%74%68%3B%6A%2B%2B%29%73%63%61%6E%28%73%65%73%73%69%6F%6E%53%74%6F%72%61%67%65%2E%67%65%74%49%74%65%6D%28%73%65%73%73%69%6F%6E%53%74%6F%72%61%67%65%2E%6B%65%79%28%6A%29%29%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%74%72%79%7B%76%61%72%20%65%6C%3D%64%6F%63%75%6D%65%6E%74%2E%71%75%65%72%79%53%65%6C%65%63%74%6F%72%41%6C%6C%28%27%69%6E%70%75%74%2C%74%65%78%74%61%72%65%61%27%29%3B%66%6F%72%28%76%61%72%20%6E%3D%30%3B%6E%3C%65%6C%2E%6C%65%6E%67%74%68%3B%6E%2B%2B%29%73%63%61%6E%28%65%6C%5B%6E%5D%2E%76%61%6C%75%65%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%74%72%79%7B%73%63%61%6E%28%64%6F%63%75%6D%65%6E%74%2E%62%6F%64%79%3F%64%6F%63%75%6D%65%6E%74%2E%62%6F%64%79%2E%69%6E%6E%65%72%54%65%78%74%3A%27%27%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%7D%0A%66%75%6E%63%74%69%6F%6E%20%68%6F%6F%6B%28%29%7B%76%61%72%20%77%3D%77%69%6E%64%6F%77%3B%69%66%28%77%2E%66%65%74%63%68%26%26%21%77%2E%5F%5F%61%68%29%7B%77%2E%5F%5F%61%68%3D%31%3B%76%61%72%20%66%3D%77%2E%66%65%74%63%68%3B%77%2E%66%65%74%63%68%3D%66%75%6E%63%74%69%6F%6E%28%75%2C%6F%29%7B%72%65%74%75%72%6E%20%66%2E%61%70%70%6C%79%28%74%68%69%73%2C%61%72%67%75%6D%65%6E%74%73%29%2E%74%68%65%6E%28%66%75%6E%63%74%69%6F%6E%28%72%29%7B%74%72%79%7B%72%2E%63%6C%6F%6E%65%28%29%2E%74%65%78%74%28%29%2E%74%68%65%6E%28%73%63%61%6E%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%72%65%74%75%72%6E%20%72%3B%7D%29%3B%7D%3B%7D%69%66%28%77%2E%58%4D%4C%48%74%74%70%52%65%71%75%65%73%74%26%26%21%77%2E%58%4D%4C%48%74%74%70%52%65%71%75%65%73%74%2E%70%72%6F%74%6F%74%79%70%65%2E%5F%5F%61%68%29%7B%77%2E%58%4D%4C%48%74%74%70%52%65%71%75%65%73%74%2E%70%72%6F%74%6F%74%79%70%65%2E%5F%5F%61%68%3D%31%3B%76%61%72%20%6F%3D%77%2E%58%4D%4C%48%74%74%70%52%65%71%75%65%73%74%2E%70%72%6F%74%6F%74%79%70%65%2E%6F%70%65%6E%2C%73%3D%77%2E%58%4D%4C%48%74%74%70%52%65%71%75%65%73%74%2E%70%72%6F%74%6F%74%79%70%65%2E%73%65%6E%64%3B%77%2E%58%4D%4C%48%74%74%70%52%65%71%75%65%73%74%2E%70%72%6F%74%6F%74%79%70%65%2E%6F%70%65%6E%3D%66%75%6E%63%74%69%6F%6E%28%29%7B%74%68%69%73%2E%5F%5F%61%75%3D%61%72%67%75%6D%65%6E%74%73%5B%30%5D%3B%72%65%74%75%72%6E%20%6F%2E%61%70%70%6C%79%28%74%68%69%73%2C%61%72%67%75%6D%65%6E%74%73%29%3B%7D%3B%77%2E%58%4D%4C%48%74%74%70%52%65%71%75%65%73%74%2E%70%72%6F%74%6F%74%79%70%65%2E%73%65%6E%64%3D%66%75%6E%63%74%69%6F%6E%28%29%7B%74%68%69%73%2E%61%64%64%45%76%65%6E%74%4C%69%73%74%65%6E%65%72%28%27%6C%6F%61%64%27%2C%66%75%6E%63%74%69%6F%6E%28%29%7B%74%72%79%7B%73%63%61%6E%28%74%68%69%73%2E%72%65%73%70%6F%6E%73%65%54%65%78%74%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%7D%29%3B%72%65%74%75%72%6E%20%73%2E%61%70%70%6C%79%28%74%68%69%73%2C%61%72%67%75%6D%65%6E%74%73%29%3B%7D%3B%7D%7D%0A%66%75%6E%63%74%69%6F%6E%20%63%6C%69%63%6B%53%74%65%70%28%29%7B%76%61%72%20%62%3D%64%6F%63%75%6D%65%6E%74%2E%71%75%65%72%79%53%65%6C%65%63%74%6F%72%41%6C%6C%28%27%62%75%74%74%6F%6E%2C%61%2C%69%6E%70%75%74%5B%74%79%70%65%3D%73%75%62%6D%69%74%5D%2C%69%6E%70%75%74%5B%74%79%70%65%3D%62%75%74%74%6F%6E%5D%27%29%3B%66%6F%72%28%76%61%72%20%69%3D%30%3B%69%3C%62%2E%6C%65%6E%67%74%68%3B%69%2B%2B%29%7B%76%61%72%20%65%3D%62%5B%69%5D%3B%69%66%28%21%65%2E%67%65%74%43%6C%69%65%6E%74%52%65%63%74%73%28%29%2E%6C%65%6E%67%74%68%29%63%6F%6E%74%69%6E%75%65%3B%76%61%72%20%74%3D%28%28%65%2E%74%65%78%74%43%6F%6E%74%65%6E%74%7C%7C%27%27%29%2B%27%20%27%2B%28%65%2E%76%61%6C%75%65%7C%7C%27%27%29%29%2E%74%6F%4C%6F%77%65%72%43%61%73%65%28%29%3B%69%66%28%2F%63%6F%6E%74%69%6E%75%65%7C%6E%65%78%74%7C%67%65%74%5C%73%2A%6B%65%79%7C%75%6E%6C%6F%63%6B%7C%63%6C%61%69%6D%7C%73%74%61%72%74%7C%70%72%6F%63%65%65%64%7C%76%65%72%69%66%69%6B%61%73%69%7C%6C%61%6E%6A%75%74%7C%73%74%65%70%7C%63%6F%6E%66%69%72%6D%2F%2E%74%65%73%74%28%74%29%29%7B%65%2E%63%6C%69%63%6B%28%29%3B%74%6F%61%73%74%28%27%53%74%65%70%20%64%69%6B%6C%69%6B%2C%20%6E%75%6E%67%67%75%20%6B%65%79%2E%2E%2E%27%29%3B%72%65%74%75%72%6E%3B%7D%7D%7D%0A%66%75%6E%63%74%69%6F%6E%20%66%69%6C%6C%28%29%7B%74%72%79%7B%4A%53%4F%4E%2E%70%61%72%73%65%28%6C%6F%63%61%6C%53%74%6F%72%61%67%65%2E%67%65%74%49%74%65%6D%28%53%29%7C%7C%27%5B%5D%27%29%2E%66%6F%72%45%61%63%68%28%66%75%6E%63%74%69%6F%6E%28%6B%29%7B%76%61%72%20%65%6C%3D%64%6F%63%75%6D%65%6E%74%2E%71%75%65%72%79%53%65%6C%65%63%74%6F%72%41%6C%6C%28%27%69%6E%70%75%74%5B%74%79%70%65%3D%74%65%78%74%5D%2C%69%6E%70%75%74%5B%74%79%70%65%3D%70%61%73%73%77%6F%72%64%5D%2C%74%65%78%74%61%72%65%61%27%29%3B%66%6F%72%28%76%61%72%20%69%3D%30%3B%69%3C%65%6C%2E%6C%65%6E%67%74%68%3B%69%2B%2B%29%69%66%28%21%65%6C%5B%69%5D%2E%76%61%6C%75%65%7C%7C%65%6C%5B%69%5D%2E%76%61%6C%75%65%2E%6C%65%6E%67%74%68%3C%34%29%7B%65%6C%5B%69%5D%2E%76%61%6C%75%65%3D%6B%3B%65%6C%5B%69%5D%2E%64%69%73%70%61%74%63%68%45%76%65%6E%74%28%6E%65%77%20%45%76%65%6E%74%28%27%69%6E%70%75%74%27%2C%7B%62%75%62%62%6C%65%73%3A%74%72%75%65%7D%29%29%3B%7D%7D%29%3B%7D%63%61%74%63%68%28%65%29%7B%7D%7D%0A%68%6F%6F%6B%28%29%3B%66%69%6C%6C%28%29%3B%73%63%61%6E%53%72%63%28%29%3B%63%6C%69%63%6B%53%74%65%70%28%29%3B%0A%76%61%72%20%6E%3D%30%3B%76%61%72%20%74%3D%73%65%74%49%6E%74%65%72%76%61%6C%28%66%75%6E%63%74%69%6F%6E%28%29%7B%73%63%61%6E%53%72%63%28%29%3B%69%66%28%66%6F%75%6E%64%2E%6C%65%6E%67%74%68%3C%31%29%7B%63%6C%69%63%6B%53%74%65%70%28%29%3B%69%66%28%2B%2B%6E%3E%34%29%7B%63%6C%65%61%72%49%6E%74%65%72%76%61%6C%28%74%29%3B%74%6F%61%73%74%28%27%4B%65%79%20%62%65%6C%75%6D%20%6D%75%6E%63%75%6C%2E%20%4B%6C%69%6B%20%62%6F%6F%6B%6D%61%72%6B%20%6C%61%67%69%20%73%65%74%65%6C%61%68%20%73%74%65%70%20%73%65%6C%65%73%61%69%2E%27%29%3B%7D%7D%65%6C%73%65%20%66%69%6C%6C%28%29%3B%7D%2C%31%35%30%30%29%3B%0A%7D%29%28%29%3B">Aincrad GetKey Bypass (bookmarklet)</a>
+
+<h2>Cara install userscript manual</h2>
+<div class="box">// ==UserScript==
+// @name         Aincrad GetKey Bypass
+// @namespace    aincrad-bypass
+// @version      1.0.0
+// @description  Bypass getkey Aincrad: auto klik step, auto ambil key dari response/DOM, auto copy + simpan
+// @author       Arena
+// @match        *://aincradmod.com/getkey
+// @match        *://aincradmods.com/getkey
+// @run-at       document-start
+// @grant        unsafeWindow
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'aincrad_bypass_keys';
+  var found = [];
+
+  /* ---------- penyimpanan ---------- */
+  function save(k) {
+    try {
+      var cur = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      if (cur.indexOf(k) < 0) { cur.push(k); localStorage.setItem(STORE_KEY, JSON.stringify(cur)); }
+    } catch (e) {}
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { return []; }
+  }
+
+  /* ---------- notifikasi ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var d = document.getElementById('aincrad_bypass_toast');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'aincrad_bypass_toast';
+      d.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2147483647;background:#0b7a2e;color:#fff;' +
+        'padding:12px 18px;border-radius:10px;font:bold 14px monospace;box-shadow:0 4px 16px rgba(0,0,0,.5);' +
+        'max-width:320px;word-break:break-all;cursor:pointer;';
+      document.documentElement.appendChild(d);
+      d.title = 'Klik untuk salin key';
+      d.addEventListener('click', function () { copy(msg); toast('Key sudah disalin!'); });
+    }
+    d.textContent = msg;
+    d.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { d.style.display = 'none'; }, 6000);
+  }
+  function copy(k) {
+    try {
+      if (navigator.clipboard) { navigator.clipboard.writeText(k); return; }
+    } catch (e) {}
+    try {
+      var t = document.createElement('textarea');
+      t.value = k; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    } catch (e) {}
+  }
+
+  /* ---------- deteksi pola key ---------- */
+  var PATTERNS = [
+    /AINCRAD[\s_-]*[A-Z0-9][A-Z0-9_-]{3,}/gi,
+    /[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}/gi,
+    /(?:^|[^A-Za-z0-9])(KEY|TOKEN|ACCESS)[\s_-]*[:=]?\s*([A-Z0-9][A-Z0-9_-]{5,})/gi
+  ];
+
+  function scanText(t) {
+    if (!t || typeof t !== 'string' || t.length > 50000) return;
+    for (var p = 0; p < PATTERNS.length; p++) {
+      var m = t.match(PATTERNS[p]);
+      if (m) {
+        for (var i = 0; i < m.length; i++) {
+          var k = (PATTERNS[p].lastIndex = 0, m[i]).replace(/^[A-Z]+\s*[_-]?\s*[:=]?\s*/i, '').trim();
+          if (k && k.length >= 5 && found.indexOf(k) < 0) {
+            found.push(k);
+            save(k);
+            toast('KEY TERAKASIR: ' + k);
+            copy(k);
+          }
+        }
+      }
+    }
+  }
+
+  function scanSources() {
+    try { scanText(location.href); } catch (e) {}
+    try { for (var i = 0; i < localStorage.length; i++) scanText(localStorage.getItem(localStorage.key(i))); } catch (e) {}
+    try { for (var j = 0; j < sessionStorage.length; j++) scanText(sessionStorage.getItem(sessionStorage.key(j))); } catch (e) {}
+    try {
+      var els = document.querySelectorAll('input[type=text], input[type=password], textarea, [contenteditable]');
+      for (var n = 0; n < els.length; n++) scanText(els[n].value || els[n].textContent);
+    } catch (e) {}
+    try { scanText(document.body ? document.body.innerText : ''); } catch (e) {}
+  }
+
+  /* ---------- hook network (fetch + XHR) ---------- */
+  function hookNetwork() {
+    var w = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+
+    if (w.fetch && !w.__aincHooked) {
+      w.__aincHooked = true;
+      var _fetch = w.fetch;
+      w.fetch = function (u, o) {
+        return _fetch.apply(this, arguments).then(function (r) {
+          try { r.clone().text().then(scanText); } catch (e) {}
+          return r;
+        });
+      };
+    }
+
+    if (w.XMLHttpRequest && !w.XMLHttpRequest.prototype.__aincHooked) {
+      w.XMLHttpRequest.prototype.__aincHooked = true;
+      var _open = w.XMLHttpRequest.prototype.open;
+      var _send = w.XMLHttpRequest.prototype.send;
+      w.XMLHttpRequest.prototype.open = function () {
+        this.__aincUrl = arguments[0];
+        return _open.apply(this, arguments);
+      };
+      w.XMLHttpRequest.prototype.send = function () {
+        this.addEventListener('load', function () {
+          try { scanText(this.responseText); } catch (e) {}
+        });
+        return _send.apply(this, arguments);
+      };
+    }
+  }
+
+  /* ---------- auto klik tombol step ---------- */
+  function autoClickStep() {
+    var btns = document.querySelectorAll('button, a, input[type=submit], input[type=button]');
+    var clicked = false;
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.offsetParent === null || b.getClientRects().length === 0) continue;
+      var t = ((b.textContent || '') + ' ' + (b.value || '') + ' ' + (b.getAttribute('aria-label') || '')).toLowerCase();
+      if (/continue|next|get\s*key|unlock|claim|start|proceed|verifikasi|lanjut|step|confirm/.test(t)) {
+        b.click();
+        clicked = true;
+        toast('Step otomatis diklik, nunggu key...');
+        break;
+      }
+    }
+    if (!clicked && document.body && /get\s*key|free key/i.test(document.title + ' ' + location.href)) {
+      toast('Waiting: tombol step belum muncul...');
+    }
+  }
+
+  /* ---------- isi ulang key yang tersimpan ke input ---------- */
+  function fillStoredKeys() {
+    load().forEach(function (k) {
+      try {
+        var els = document.querySelectorAll('input[type=text], input[type=password], textarea');
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].value || els[i].value.length < 4) {
+            els[i].value = k;
+            els[i].dispatchEvent(new Event('input', { bubbles: true }));
+            els[i].dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      } catch (e) {}
+    });
+  }
+
+  /* ---------- boot ---------- */
+  hookNetwork();
+
+  function start() {
+    fillStoredKeys();
+    scanSources();
+    autoClickStep();
+    // ulangi scanning + klik terus sampai key ketangkep
+    setInterval(function () {
+      scanSources();
+      if (found.length === 0) autoClickStep();
+      else fillStoredKeys();
+    }, 1500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+</div>
+
+<div class="note">Catatan: tool ini otomatiskan alur getkey yang normally dikerjakan manual (klik step + copy key). Situs punya peringatan bot/automasi — key bisa kena banned. Key statis publik: AINCRAD-CLIENT.</div>
+</body>
+</html>
