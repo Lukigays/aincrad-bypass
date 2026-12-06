@@ -59,6 +59,7 @@
 
   /* ---------- deteksi pola key ---------- */
   var PATTERNS = [
+    /AINCRAD-[A-Z0-9]{2,}-[A-Z0-9]{2,}/gi,
     /AINCRAD[\s_-]*[A-Z0-9][A-Z0-9_-]{3,}/gi,
     /[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}/gi,
     /(?:^|[^A-Za-z0-9])(KEY|TOKEN|ACCESS)[\s_-]*[:=]?\s*([A-Z0-9][A-Z0-9_-]{5,})/gi
@@ -84,13 +85,16 @@
 
   function scanSources() {
     try { scanText(location.href); } catch (e) {}
+    try { scanText(document.cookie); } catch (e) {}
     try { for (var i = 0; i < localStorage.length; i++) scanText(localStorage.getItem(localStorage.key(i))); } catch (e) {}
     try { for (var j = 0; j < sessionStorage.length; j++) scanText(sessionStorage.getItem(sessionStorage.key(j))); } catch (e) {}
     try {
       var els = document.querySelectorAll('input[type=text], input[type=password], textarea, [contenteditable]');
       for (var n = 0; n < els.length; n++) scanText(els[n].value || els[n].textContent);
     } catch (e) {}
+    try { var sc = document.querySelectorAll('script'); for (var q = 0; q < sc.length; q++) if (sc[q].textContent) scanText(sc[q].textContent); } catch (e) {}
     try { scanText(document.body ? document.body.innerText : ''); } catch (e) {}
+    try { ['__NB_RESULT_KEY__', '__AINCRAD_KEY__', '__KEY__'].forEach(function (v) { if (window[v]) scanText(String(window[v])); }); } catch (e) {}
   }
 
   /* ---------- hook network (fetch + XHR) ---------- */
@@ -123,6 +127,16 @@
         return _send.apply(this, arguments);
       };
     }
+  }
+
+  if (w.WebSocket && !w.__aincHookedW) {
+    w.__aincHookedW = true;
+    var _WS = w.WebSocket;
+    w.WebSocket = function (u, pr) {
+      var s = new _WS(u, pr);
+      s.addEventListener('message', function (e) { try { scanText(e.data); } catch (e2) {} });
+      return s;
+    };
   }
 
   /* ---------- auto klik tombol step ---------- */
@@ -164,6 +178,16 @@
   /* ---------- boot ---------- */
   hookNetwork();
 
+  function submitForms() {
+    try {
+      var fs = document.querySelectorAll('form');
+      for (var i = 0; i < fs.length; i++) {
+        var btn = fs[i].querySelector('button[type=submit],input[type=submit]');
+        if (btn) { btn.click(); return; }
+      }
+    } catch (e) {}
+  }
+
   function start() {
     fillStoredKeys();
     scanSources();
@@ -172,7 +196,7 @@
     setInterval(function () {
       scanSources();
       if (found.length === 0) autoClickStep();
-      else fillStoredKeys();
+      else { fillStoredKeys(); submitForms(); }
     }, 1500);
   }
 
