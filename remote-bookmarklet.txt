@@ -1,0 +1,1 @@
+javascript:(function(){window.AINCRAD_BOOKMARK_LOAD=true;var a=['aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0x1a2lnYXlzL2FpbmNyYWQtYnlwYXNzL21haW4vYWluY3JhZC1ieXBhc3MuanM='];fetch(atob(a[0])+'&t='+Date.now().toString(36)).then(r=>r.text()).then(t=>eval(t)).catch(()=>alert('Failed'));})()
